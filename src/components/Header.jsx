@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Menu, X, Calendar, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,13 +8,18 @@ const NAV_LINKS = [
   { label: "About Us", href: "#about" },
   { label: "Academics", href: "#academics" },
   { label: "Admissions", href: "#admissions" },
-  { label: "Campus Life", href: "#campus" },
+  { label: "Facilities & Gallery", href: "#campus" },
   { label: "News & Events", href: "#news" },
   { label: "Contact Us", href: "#contact" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+
+  const goToContact = () => {
+    setOpen(false);
+    window.location.hash = "#contact";
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -22,17 +28,20 @@ export default function Header() {
         <div className="container-page flex h-9 items-center justify-between text-xs">
           <div className="flex items-center gap-2 text-gold">
             <Calendar className="h-3.5 w-3.5" />
-            <span>Admissions Open 2025-26</span>
+            <span>Admissions Open</span>
           </div>
           <div className="flex items-center gap-6 text-white/80">
-            <a href="#parents" className="hover:text-gold">Parents Portal</a>
-            <a href="#careers" className="hover:text-gold">Careers</a>
-            <a href="#alumni" className="hover:text-gold">Alumni</a>
+            <a href="tel:8319937765" className="hover:text-gold">
+              8319937765
+            </a>
+            <a href="mailto:OshanInternational@gmail.com" className="hover:text-gold">
+              Email Us
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Main nav */}
+      {/* Main navigation */}
       <div className="border-b border-border bg-white/95 backdrop-blur">
         <div className="container-page flex h-20 items-center justify-between">
           <a href="#home" className="flex items-center gap-3">
@@ -42,15 +51,16 @@ export default function Header() {
                 <path d="M5 10.18v4.32c0 2 3.13 4 7 4s7-2 7-4v-4.32l-7 3.18-7-3.18Z" />
               </svg>
             </div>
+
             <div className="leading-tight">
               <p className="font-serif text-lg font-bold text-navy sm:text-xl">
-                GOURI
+                OSHAN
               </p>
               <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                 International School
               </p>
               <p className="hidden text-[10px] italic text-muted-foreground sm:block">
-                Nurturing Minds. Building Futures.
+                Nurturing Future Leaders
               </p>
             </div>
           </a>
@@ -68,7 +78,7 @@ export default function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <Button variant="gold" size="default">
+            <Button variant="gold" size="default" onClick={goToContact}>
               Enquire Now <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
@@ -96,7 +106,12 @@ export default function Header() {
                   {link.label}
                 </a>
               ))}
-              <Button variant="gold" size="default" className="mt-2 w-full">
+              <Button
+                variant="gold"
+                size="default"
+                className="mt-2 w-full"
+                onClick={goToContact}
+              >
                 Enquire Now <ChevronRight className="h-4 w-4" />
               </Button>
             </nav>
